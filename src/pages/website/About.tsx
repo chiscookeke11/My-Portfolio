@@ -11,13 +11,6 @@ export default function About() {
     const currentYear = new Date().getFullYear();
     const yearsBuildingSoftware = currentYear - startYear;
 
-    const industrySectors = new Set(
-        project_data.map((project) => project.sector).filter(Boolean)
-    ).size;
-
-
-
-
 
     return (
 

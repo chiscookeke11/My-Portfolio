@@ -25,3 +25,11 @@ export interface Experience {
     duration: string,
     company_name: string,
 }
+
+
+export interface Knowledge_content {
+    id: string
+    title: string
+    image_url: string
+    category: string
+}

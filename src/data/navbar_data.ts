@@ -9,7 +9,7 @@ export const navbar_data = [
     },
     {
         label: "Knowledge Hub",
-        path: "/"
+        path: "/knowledge-hub"
     },
     {
         label: "About",

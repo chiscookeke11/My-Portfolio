@@ -7,6 +7,7 @@ import About from "./pages/website/About";
 import Contact from "./pages/website/Contact";
 import { Toaster } from "react-hot-toast";
 import SEO from "./components/SEO";
+import KnowledgeHub from "./pages/website/KnowledgeHub";
 
 const App = () => {
   return (
@@ -16,6 +17,7 @@ const App = () => {
         {/* Landing page  */}
         <Route element={<WebsiteLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/knowledge-hub" element={<KnowledgeHub />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<Project />} />
           <Route path="/about" element={<About />} />
