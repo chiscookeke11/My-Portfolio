@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import KnowledgeCard from "../../components/website-components/KnowledgeCard";
-import { Knowledge_content } from "../../types/types";
 import { supabase } from "../../utils/supabase";
+import { Knowledge_content_Preview } from "../../types/types";
 
 
 
 
 export default function KnowledgeHub() {
 
-    const [content, setContent] = useState<null | Knowledge_content[]>(null)
+    const [content, setContent] = useState<null | Knowledge_content_Preview[]>(null)
 
 
 

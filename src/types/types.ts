@@ -27,6 +27,15 @@ export interface Experience {
 }
 
 
+export interface Knowledge_content_Preview {
+    id: string
+    title: string
+    image_url: string
+    category: string
+}
+
+
+
 export interface Knowledge_content {
     id: string
     title: string
