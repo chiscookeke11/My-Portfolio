@@ -11,6 +11,8 @@ import KnowledgeHub from "./pages/website/KnowledgeHub";
 import ArticlePage from "./pages/website/Article";
 import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/AdminDashboard";
+import CreateArticle from "./admin/pages/CreateArticle";
+import { DashboardProvider } from "./context/DashboardContext";
 
 const App = () => {
   return (
@@ -29,8 +31,15 @@ const App = () => {
         </Route>
 
         {/* Admin dashboard */}
-        <Route element={<AdminLayout />}>
+        <Route
+          element={
+            <DashboardProvider>
+              <AdminLayout />
+            </DashboardProvider>
+          }
+        >
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/createArticle" element={<CreateArticle />} />
         </Route>
       </Routes>
 

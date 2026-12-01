@@ -6,6 +6,7 @@ import { BsInstagram, BsThreads, BsTiktok, BsTwitterX, BsYoutube } from "react-i
 import { FaFacebook } from "react-icons/fa"
 import { LiaLinkedinIn } from "react-icons/lia"
 import { BiSlideshow } from "react-icons/bi"
+import ReadMoreCard from "../../components/website-components/ReadMoreCard"
 
 
 export default function ArticlePage() {
@@ -171,9 +172,20 @@ export default function ArticlePage() {
                         className="flex-1  text-[15px] leading-[170%] text-white opacity-80 article-content "
                         dangerouslySetInnerHTML={{ __html: article.content }} />
 
-
                 </div>
 
+
+
+
+                <div className="w-full max-w-5xl  bg-amber-400 mt-10 grid grid-cols-4
+                 place-items-center justify-items-center gap-5 "  >
+
+                    <ReadMoreCard />
+                    <ReadMoreCard />
+                    <ReadMoreCard />
+                    <ReadMoreCard />
+
+                </div>
 
             </section>
 

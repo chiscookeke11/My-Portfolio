@@ -1,3 +1,4 @@
+import { User } from "@supabase/supabase-js"
 
 
 export interface Projects {
@@ -37,10 +38,10 @@ export interface Knowledge_content_Preview {
 
 
 export interface Knowledge_content {
-    id: string
+    id?: string
     title: string
+    tagline: string
     image_url: string
-    category: string
     X_link?: string
     facebook_link?: string
     instagram_link?: string
@@ -50,8 +51,14 @@ export interface Knowledge_content {
     slide_link: string
     tiktok_link: string
     content: string
+    category: "Machine Learning" | "Data Privacy" | "AI Engineering" | ""
+    created_at: Date
+    author: string
+    modified_at: Date
+    status: "Published" | "Draft" | "" | "Scheduled"
 }
 
 export type DashboardContextvalue = {
-    
+    user: User | null
 }
+
