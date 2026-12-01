@@ -59,3 +59,77 @@ body {
     display: none;
   }
 }
+
+/* Paragraphs */
+.article-content p {
+  margin-bottom: 1rem;
+}
+
+/* Numbered and bulleted lists */
+.article-content ol {
+  list-style-type: decimal;
+  padding-left: 2rem;
+  margin: 1rem 0;
+}
+
+.article-content ul {
+  list-style-type: disc;
+  padding-left: 2rem;
+  margin: 1rem 0;
+}
+
+.article-content li {
+  display: list-item;
+  padding-left: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Links */
+.article-content a {
+  color: #2563eb;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* Headings */
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4 {
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* Tables */
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  display: block;
+  overflow-x: auto;
+}
+
+.article-content th,
+.article-content td {
+  border: 1px solid #d1d5db;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+/* Images */
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Preserve code formatting */
+.article-content pre {
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.article-content code {
+  overflow-wrap: anywhere;
+}

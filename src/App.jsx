@@ -9,6 +9,8 @@ import { Toaster } from "react-hot-toast";
 import SEO from "./components/SEO";
 import KnowledgeHub from "./pages/website/KnowledgeHub";
 import ArticlePage from "./pages/website/Article";
+import AdminLayout from "./admin/AdminLayout";
+import AdminDashboard from "./admin/AdminDashboard";
 
 const App = () => {
   return (
@@ -24,6 +26,11 @@ const App = () => {
           <Route path="/projects/:id" element={<Project />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+        </Route>
+
+        {/* Admin dashboard */}
+        <Route element={<AdminLayout />}>
+          <Route path="/admin" element={<AdminDashboard />} />
         </Route>
       </Routes>
 

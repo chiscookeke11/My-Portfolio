@@ -41,4 +41,17 @@ export interface Knowledge_content {
     title: string
     image_url: string
     category: string
+    X_link?: string
+    facebook_link?: string
+    instagram_link?: string
+    linkedin_link?: string
+    thread_link: string
+    youtube_link: string
+    slide_link: string
+    tiktok_link: string
+    content: string
+}
+
+export type DashboardContextvalue = {
+    
 }

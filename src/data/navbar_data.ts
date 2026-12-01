@@ -8,12 +8,12 @@ export const navbar_data = [
         path: "/about"
     },
     {
-        label: "Knowledge Hub",
-        path: "/knowledge-hub"
+        label: "Projects",
+        path: "/projects"
     },
     {
-        label: "About",
-        path: "/about"
+        label: "Knowledge Hub",
+        path: "/knowledge-hub"
     },
     {
         label: "Contact",
