@@ -10,6 +10,28 @@ interface KnowledgeCardProps {
 
 
 export default function KnowledgeCard({ data }: KnowledgeCardProps) {
+
+
+
+    const filterCategory = (category: string) => {
+
+        switch (category) {
+            case "DATA_PRIVACY":
+                return "Data Privacy"
+
+            case "MACHINE_LEARNING":
+                return "Machine Learning"
+
+            case "AI_ENGINEERING":
+                return "AI Engineering"
+        }
+
+        return "Article"
+
+    }
+
+
+
     return (
         <Link
             className="w-full"
@@ -27,7 +49,7 @@ export default function KnowledgeCard({ data }: KnowledgeCardProps) {
                     <span className="absolute top-3 left-3 z-10  bg-white text-black px-3 py-2
                 font-medium text-sm tracking-wide
                 " >
-                        {data.category}
+                        {filterCategory(data.category)}
                     </span>
                 </div>
 
