@@ -15,7 +15,8 @@ export default function KnowledgeHub() {
     const getKnowledgeContent = async () => {
         const { data, error } = await supabase
             .from("knowledge_hub")
-            .select("image_url, title, id, category");
+            .select("image_url, title, id, category")
+            .eq("status", "Published");
 
         if (error) {
             console.error("Failed to fetch data:", error);

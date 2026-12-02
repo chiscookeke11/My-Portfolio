@@ -2,7 +2,7 @@ import { supabase } from "../utils/supabase";
 import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
 import { useMobile } from "../hooks/useMobile";
-import { DashboardProvider, UseDashboardContext } from "../context/DashboardContext";
+import { UseDashboardContext } from "../context/DashboardContext";
 import Spinner from "../components/ui/Spinner";
 
 
@@ -97,7 +97,7 @@ function AdminLayout() {
                     <NavLink to={"/"}
                         className="flex items-center gap-3">
                         <p className="text-base  tracking-[0.3px] text-gray-900">
-                            Nedu's  Portfolio
+                            {user.user_metadata.name}'s  Portfolio
                         </p>
                     </NavLink>
 

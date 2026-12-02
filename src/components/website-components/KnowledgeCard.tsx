@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom"
-import { Knowledge_content } from "../../types/types"
+import { Knowledge_content, Knowledge_content_Preview } from "../../types/types"
 
 
 
 
 interface KnowledgeCardProps {
-    data: Knowledge_content
+    data: Knowledge_content_Preview
 }
 
 

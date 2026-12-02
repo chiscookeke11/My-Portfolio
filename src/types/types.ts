@@ -41,7 +41,7 @@ export interface Knowledge_content {
     id?: string
     title: string
     tagline: string
-    image_url: string
+    image_url?: string
     X_link?: string
     facebook_link?: string
     instagram_link?: string
@@ -52,13 +52,19 @@ export interface Knowledge_content {
     tiktok_link: string
     content: string
     category: "Machine Learning" | "Data Privacy" | "AI Engineering" | ""
-    created_at: Date
+    created_at?: Date
     author: string
     modified_at: Date
-    status: "Published" | "Draft" | "" | "Scheduled"
+    status?: "Published" | "Draft" | "" | "Scheduled"
 }
 
 export type DashboardContextvalue = {
     user: User | null
 }
 
+
+
+export interface customSelectTypes {
+    label: string;
+    value: string
+}

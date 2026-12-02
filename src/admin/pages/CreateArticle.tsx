@@ -1,6 +1,6 @@
 import { LuALargeSmall } from "react-icons/lu";
 import CustomInput from "../../components/ui/CustomInput";
-import { useState } from "react";
+import React, { useRef, useState } from "react";
 import Spinner from "../../components/ui/Spinner";
 import { BiFolder, BiSave, BiSend, BiUpload, BiUser, BiX } from "react-icons/bi";
 import { CgTag } from "react-icons/cg";
@@ -9,14 +9,18 @@ import "react-quill/dist/quill.snow.css";
 import { BsImage, BsInstagram, BsLinkedin, BsThreads, BsTiktok, BsTwitter, BsYoutube } from "react-icons/bs";
 import { FaFacebook } from "react-icons/fa";
 import { Knowledge_content } from "../../types/types";
+import { categoryOptions } from "../../data/form_data";
+import toast from "react-hot-toast";
+import { supabase } from "../../utils/supabase";
 
 
 
 export default function CreateArticle() {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [savingDraft, setSavingDraft] = useState(false)
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [selectedImage, setSelectedImage] = useState<File | null>(null)
     const [formValues, setFormValues] = useState<Knowledge_content>({
-
         content: "",
         image_url: "",
         tagline: "",
@@ -37,6 +41,29 @@ export default function CreateArticle() {
     })
 
 
+    console.log(formValues)
+
+
+    // This function handles the image change
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setFormValues(prev => ({ ...prev, image: reader.result as string }));
+            };
+            reader.readAsDataURL(file);
+            setSelectedImage(file)
+        }
+    };
+
+
+    // This function removes the image
+    const removeImage = () => {
+        setFormValues(prev => ({ ...prev, image: "" }));
+        if (fileInputRef.current) fileInputRef.current.value = "";
+    };
+
 
 
     // this function handles text input change
@@ -52,16 +79,225 @@ export default function CreateArticle() {
     }
 
 
-    const handleSaveDraft = () => {
+
+
+    // This function uploads the image to the storage
+    const uploadImage = async () => {
+        if (!selectedImage) {
+            toast.error("Please select an image")
+            return;
+        }
+
+        const filename = `${Date.now()}-${selectedImage.name}`
+
+        const { error } = await supabase.storage
+            .from("knowledge_hub_content")
+            .upload(filename, selectedImage)
+
+        if (error) {
+            console.error("Upload error", error.message)
+            toast.error("Upload failed")
+            return;
+        }
+
+        const { data: publicUrl } = supabase.storage
+            .from("knowledge_hub_content")
+            .getPublicUrl(filename)
+
+        return publicUrl.publicUrl
 
     }
 
 
+
+
+    // validation of the input before submission
+    const validateForm = (): boolean => {
+        // Title validation
+        if (!formValues.title.trim()) {
+            toast.error("Title is required!");
+            return false;
+        }
+
+        // Tagline validation
+        if (!formValues.tagline.trim()) {
+            toast.error("Please provide an article tagline!");
+            return false;
+        }
+
+        // Content validation (ReactQuill)
+        const plainText = formValues.content
+            .replace(/<[^>]*>/g, "")
+            .replace(/&nbsp;/g, " ")
+            .trim();
+
+        if (!plainText) {
+            toast.error("Please supply article content!");
+            return false;
+        }
+
+        // Author validation
+        if (!formValues.author.trim()) {
+            toast.error("Author name is required!");
+            return false;
+        }
+
+        // Category validation
+        if (!formValues.category.trim()) {
+            toast.error("Please select an article category!");
+            return false;
+        }
+
+        // Featured image validation
+        if (!selectedImage && !formValues.image_url) {
+            toast.error("Please upload an article image!");
+            return false;
+        }
+
+        // Image size validation (5MB maximum)
+        if (selectedImage && selectedImage.size > 5 * 1024 * 1024) {
+            toast.error("Image size must not exceed 5MB!");
+            return false;
+        }
+
+        // Image format validation
+        if (
+            selectedImage &&
+            !["image/jpeg", "image/png", "image/webp"].includes(selectedImage.type)
+        ) {
+            toast.error("Only JPG, PNG, and WEBP images are allowed!");
+            return false;
+        }
+
+
+        return true;
+    };
+
+
+
+
+
+    // THIS FUNCTION HANDLES FORM SUBMISSION
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+
+        // validate form
+        if (!validateForm()) return;
+
+        setIsSubmitting(true)
+
+        const imageUrl = await uploadImage()
+
+        if (!imageUrl) {
+            setIsSubmitting(false)
+            return;
+        };
+
+
+        const { error } = await supabase
+            .from("knowledge_hub")
+            .insert<Knowledge_content>({
+                title: formValues.title,
+                content: formValues.content,
+                author: formValues.author,
+                category: formValues.category,
+                image_url: imageUrl,
+                slide_link: formValues.slide_link,
+                tagline: formValues.tagline,
+                thread_link: formValues.thread_link,
+                facebook_link: formValues.facebook_link,
+                youtube_link: formValues.youtube_link,
+                tiktok_link: formValues.tiktok_link,
+                instagram_link: formValues.instagram_link,
+                linkedin_link: formValues.linkedin_link,
+                X_link: formValues.X_link,
+                modified_at: formValues.modified_at,
+            })
+
+        if (error) {
+            setIsSubmitting(false)
+            console.error("Failed to upload article", error)
+            toast.error("Failed to upload article!")
+            return;
+        }
+
+        toast.success("Article uploaded successfully!")
+        setIsSubmitting(false)
+        setFormValues({
+            content: "",
+            image_url: "",
+            tagline: "",
+            author: "Okeke Chinedu Emmanuel",
+            category: "",
+            created_at: new Date(),
+            status: "",
+            slide_link: "",
+            thread_link: "",
+            tiktok_link: "",
+            youtube_link: "",
+            facebook_link: "",
+            title: "",
+            instagram_link: "",
+            linkedin_link: "",
+            X_link: "",
+            modified_at: new Date()
+        })
+
+    }
+
+
+    const handleSaveDraft = async () => {
+        if (!formValues.title.trim()) {
+            toast.error("Title is required to save draft!")
+            return
+        }
+
+
+        setSavingDraft(true)
+
+        let imageUrl = formValues.image_url
+
+        // only upload if a file exists
+        if (selectedImage) {
+            imageUrl = await uploadImage()
+        }
+
+        const { error } = await supabase
+            .from("knowledge_hub")
+            .insert<Knowledge_content>({
+                title: formValues.title,
+                content: formValues.content,
+                author: formValues.author,
+                category: formValues.category,
+                image_url: imageUrl,
+                slide_link: formValues.slide_link,
+                status: "Draft",
+                tagline: formValues.tagline,
+                thread_link: formValues.thread_link,
+                facebook_link: formValues.facebook_link,
+                youtube_link: formValues.youtube_link,
+                tiktok_link: formValues.tiktok_link,
+                instagram_link: formValues.instagram_link,
+                linkedin_link: formValues.linkedin_link,
+                X_link: formValues.X_link,
+                modified_at: formValues.modified_at,
+            })
+
+        if (error) {
+            console.error(error);
+            toast.error("Failed to save draft");
+            setSavingDraft(false);
+            return;
+        }
+
+        toast.success("Draft saved");
+        setSavingDraft(false);
+    }
+
     return (
         <form
+            onSubmit={handleSubmit}
             className="font-open-sans  h-full py-8 px-5 flex flex-col items-start gap-8   " >
-
-
 
             <div className="w-full flex items-center justify-between gap-6 " >
                 <h1 className="text-(--accent-brown) text-2xl font-semibold " >Create New Article</h1>
@@ -71,7 +307,8 @@ export default function CreateArticle() {
                         disabled={isSubmitting || savingDraft}
                         type="button"
                         onClick={handleSaveDraft}
-                        className="w-fit flex disabled:cursor-not-allowed items-center gap-2 py-1 px-3 border border-gray-300 rounded-sm text-sm font-medium text-[#000000] cursor-pointer active:scale-95 active:outline-0  " >
+                        className="w-fit flex disabled:cursor-not-allowed items-center gap-2 py-1 px-3 border border-gray-300
+                         rounded-sm text-sm font-medium text-[#000000] cursor-pointer active:scale-95 active:outline-0  " >
                         {savingDraft ? (
                             <Spinner
                                 color="#8b6a2b"
@@ -89,7 +326,8 @@ export default function CreateArticle() {
 
                     <button
                         disabled={isSubmitting || savingDraft}
-                        className="w-fit flex items-center disabled:cursor-not-allowed gap-2 py-1 px-3 rounded-sm text-sm font-medium text-[#ffffff] bg-[#000000] cursor-pointer active:scale-95 active:outline-0  " >
+                        className="w-fit flex items-center disabled:cursor-not-allowed gap-2 py-1 px-3 rounded-sm text-sm font-medium
+                         text-[#ffffff] bg-[#000000] cursor-pointer active:scale-95 active:outline-0  " >
 
                         {isSubmitting ? (
                             <Spinner
@@ -173,7 +411,7 @@ export default function CreateArticle() {
                         type="text"
                         name="author"
                         onChange={handleChange}
-                        // value={formValues.author}
+                        value={formValues.author}
                         leftIcon={
                             <BiUser size={15} />
                         }
@@ -188,8 +426,8 @@ export default function CreateArticle() {
                         </span>
                         <input
                             type="file"
-                            // ref={fileInputRef}
-                            // onChange={handleImageChange}
+                            ref={fileInputRef}
+                            onChange={handleImageChange}
                             accept="image/*"
                             className="hidden"
                         />
@@ -201,7 +439,7 @@ export default function CreateArticle() {
                                     alt="Product preview" className="w-full h-full object-contain" />
                                 <button
                                     type="button"
-                                    // onClick={removeImage}
+                                    onClick={removeImage}
                                     className="absolute top-3 cursor-pointer right-3 p-2 bg-black/50 text-white rounded-full hover:bg-black/70 transition-colors"
                                 >
                                     <BiX size={16} />
@@ -209,7 +447,7 @@ export default function CreateArticle() {
                             </div>
                         ) : (
                             <div
-                                // onClick={() => fileInputRef.current?.click()}
+                                onClick={() => fileInputRef.current?.click()}
                                 className="w-full border-2 border-dashed border-[#E2E8F0] bg-[#F8FAFC] rounded-xl py-8 px-6 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[#F1F5F9] transition-colors"
                             >
                                 <div className="text-[#0F172A]">
@@ -230,17 +468,17 @@ export default function CreateArticle() {
                             Category
                         </span>
                         <select
-                            // value={formValues.category}
+                            value={formValues.category}
                             onChange={(e) => setFormValues((prev) => ({
                                 ...prev,
-                                // category: e.target.value as Article["category"]
+                                category: e.target.value as Knowledge_content["category"]
                             }))}
                             className="w-full px-3 py-1 cursor-pointer border border-gray-300 outline-0 rounded-sm " >
-                            {/* {
+                            {
                                 categoryOptions.map((option, i) => (
                                     <option key={i} value={option.value} > {option.label} </option>
                                 ))
-                            } */}
+                            }
 
                         </select>
                     </div>
@@ -249,7 +487,7 @@ export default function CreateArticle() {
                     {/* facebook link input  */}
                     <CustomInput
                         label="Facebook Link"
-                        placeholder=""
+                        placeholder="Enter Facebook post URL"
                         type="url"
                         name="facebook_link"
                         onChange={handleChange}
@@ -263,7 +501,7 @@ export default function CreateArticle() {
                     {/*  Twitter Link input  */}
                     <CustomInput
                         label="Twitter(X) Link"
-                        placeholder=""
+                        placeholder="Enter X post URL"
                         type="url"
                         name="X_link"
                         onChange={handleChange}
@@ -276,7 +514,7 @@ export default function CreateArticle() {
                     {/* LinkedIn link input  */}
                     <CustomInput
                         label="LinkedIn Link"
-                        placeholder=""
+                        placeholder="Enter LinkedIn post URL"
                         type="url"
                         name="linkedin_link"
                         onChange={handleChange}
@@ -289,7 +527,7 @@ export default function CreateArticle() {
                     {/* Instagram link input  */}
                     <CustomInput
                         label="Instagram Link"
-                        placeholder=""
+                        placeholder="Enter Instagram post URL"
                         type="url"
                         name="instagram_link"
                         onChange={handleChange}
@@ -302,7 +540,7 @@ export default function CreateArticle() {
                     {/* Tiktok link input  */}
                     <CustomInput
                         label="Tiktok Link"
-                        placeholder=""
+                        placeholder="Enter TikTok post URL "
                         type="url"
                         name="tiktok_link"
                         onChange={handleChange}
@@ -315,7 +553,7 @@ export default function CreateArticle() {
                     {/* Thread link input  */}
                     <CustomInput
                         label="Threads Link"
-                        placeholder=""
+                        placeholder="Enter Threads post URL "
                         type="url"
                         name="thread_link"
                         onChange={handleChange}
@@ -329,11 +567,25 @@ export default function CreateArticle() {
                     {/* YouTube link input  */}
                     <CustomInput
                         label="YouTube Link"
-                        placeholder=""
+                        placeholder="Enter YouTube video URL"
                         type="url"
                         name="youtube_link"
                         onChange={handleChange}
                         value={formValues.youtube_link}
+                        leftIcon={
+                            <BsYoutube size={15} />
+                        }
+                    />
+
+
+                    {/* Slide link input  */}
+                    <CustomInput
+                        label="Slide Link"
+                        placeholder="Paste your presentation link (Google Slides, Canva, etc.)"
+                        type="url"
+                        name="slide_link"
+                        onChange={handleChange}
+                        value={formValues.slide_link}
                         leftIcon={
                             <BsYoutube size={15} />
                         }
