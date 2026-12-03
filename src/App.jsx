@@ -13,11 +13,14 @@ import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/AdminDashboard";
 import CreateArticle from "./admin/pages/CreateArticle";
 import { DashboardProvider } from "./context/DashboardContext";
+import ScrollToTop from "./components/website-components/ScrollToTop";
 
 const App = () => {
   return (
     <BrowserRouter>
       <SEO />
+      <ScrollToTop />
+
       <Routes>
         {/* Landing page  */}
         <Route element={<WebsiteLayout />}>

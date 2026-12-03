@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { footer_pages_data, footer_social_links } from "../../data/footer_data";
 
 
@@ -22,12 +23,12 @@ export default function Footer() {
 
                 <div className="flex flex-col items-start gap-2" >
                     {footer_pages_data.map((d, i) => (
-                        <a
-                            href={d.path}
+                        <Link
+                            to={d.path}
                             key={i}
                             className="text-white opacity-[60%] hover:opacity-100 text-[15px] font-medium duration-200 ease-in-out transition-all " >
                             {d.label}
-                        </a>
+                        </Link>
                     ))}
                 </div>
 
@@ -35,13 +36,13 @@ export default function Footer() {
 
                 <div className="flex flex-col items-start gap-2">
                     {footer_social_links.map((d, i) => (
-                        <a
-                            href={d.path}
+                        <Link
+                            to={d.path}
                             key={i}
                             target="_blank"
                             className="text-white opacity-[60%] hover:opacity-100 text-[15px] font-medium duration-200 ease-in-out transition-all " >
                             {d.label}
-                        </a>
+                        </Link>
                     ))}
                 </div>
             </div>
