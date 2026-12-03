@@ -353,7 +353,7 @@ export default function ArticlePage() {
 
 
                         <div
-                            className="flex-1   text-[15px] leading-[170%] text-white opacity-80 article-content "
+                            className="flex-1   text-[15px] leading-[170%] text-white  article-content "
                             dangerouslySetInnerHTML={{ __html: article.content }} />
 
                     </div>
