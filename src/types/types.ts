@@ -33,6 +33,7 @@ export interface Knowledge_content_Preview {
     title: string
     image_url: string
     category: string
+    tagline: string
 }
 
 

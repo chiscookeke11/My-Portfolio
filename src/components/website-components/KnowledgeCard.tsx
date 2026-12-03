@@ -34,10 +34,10 @@ export default function KnowledgeCard({ data }: KnowledgeCardProps) {
 
     return (
         <Link
-            className="w-full"
+            className="w-full h-full "
             to={`/knowledge/${data.id}`}
         >
-            <div className="w-full  h-full flex flex-col items-start gap-3 cursor-pointer hover:scale-102
+            <div className="w-full  h-full flex flex-col items-start gap-1 cursor-pointer hover:scale-102
          transition-all duration-200 ease-in-out  " >
 
                 <div className="w-full h-72 md:h-100 bg-gray-200  relative " >
@@ -53,8 +53,12 @@ export default function KnowledgeCard({ data }: KnowledgeCardProps) {
                     </span>
                 </div>
 
-                <h3 className=" w-full py-1.5 text-lg md:text-2xl font-semibold tracking-wide " >
+                <h3 className=" w-full py-1.5 text-lg md:text-2xl font-semibold tracking-wide mt-4 " >
                     {data.title}
+                </h3>
+
+                <h3 className=" w-full py-1.5 text-sm md:text-base text-white opacity-80 " >
+                    {data.tagline}
                 </h3>
 
             </div>

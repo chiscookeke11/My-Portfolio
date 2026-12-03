@@ -10,6 +10,10 @@ export const footer_pages_data = [
         path: "/projects"
     },
     {
+        label: "Knowledge Hub",
+        path: "/knowledge-hub"
+    },
+    {
         label: "Experience",
         path: "/#experience"
     },

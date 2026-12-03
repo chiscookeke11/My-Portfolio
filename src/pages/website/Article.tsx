@@ -1,37 +1,57 @@
 import { useEffect, useState } from "react"
 import { data, Link, useParams } from "react-router-dom"
 import { supabase } from "../../utils/supabase"
-import { Knowledge_content } from "../../types/types"
+import { Knowledge_content, Knowledge_content_Preview } from "../../types/types"
 import { BsInstagram, BsThreads, BsTiktok, BsTwitterX, BsYoutube } from "react-icons/bs"
 import { FaFacebook } from "react-icons/fa"
 import { LiaLinkedinIn } from "react-icons/lia"
 import { BiSlideshow } from "react-icons/bi"
 import ReadMoreCard from "../../components/website-components/ReadMoreCard"
 import { Helmet } from "react-helmet-async"
+import ReadMoreCardSkeleton from "../../components/website-components/ReadMoreCardSkeleton"
+import ArticlePageSkeleton from "../../components/website-components/ArticlePageSkeleton"
 
 
 export default function ArticlePage() {
     const [article, setArticle] = useState<null | Knowledge_content>(null)
+    const [moreContents, setMoreContents] = useState<Knowledge_content_Preview[] | null>(null)
+    const [isLoading, setIsLoading] = useState(true)
 
     const { id } = useParams()
 
+
     const fetchArticle = async () => {
-        if (!id) return;
 
-        const { data, error } = await supabase
-            .from('knowledge_hub')
-            .select("*")
-            .eq("id", id)
-            .maybeSingle()
-
-        if (error) {
-            console.error("Failed to fetch article:", error)
-            return;
+        if (!id) {
+            setIsLoading(false)
+            return
         }
 
-        setArticle(data)
-    }
+        setIsLoading(true)
+        setArticle(null)
 
+        try {
+            const { data, error } = await supabase
+                .from("knowledge_hub")
+                .select("*")
+                .eq("id", id)
+                .eq("status", "Published")
+                .maybeSingle()
+
+            if (error) {
+                console.error("Failed to fetch article:", error)
+                return
+            }
+
+            setArticle(data)
+
+        } catch (error) {
+            console.error("Unexpected error fetching article:", error)
+
+        } finally {
+            setIsLoading(false)
+        }
+    }
 
 
     useEffect(() => {
@@ -58,6 +78,41 @@ export default function ArticlePage() {
     }
 
 
+
+    // fetch more content
+    useEffect(() => {
+
+        if (!id) return
+
+        setMoreContents(null)
+
+        const fetchMore = async () => {
+            const { data: contents, error: contents_error } = await supabase
+                .from("knowledge_hub")
+                .select("title, tagline, image_url, category, id")
+                .eq("status", "Published")
+                .neq("id", id)
+
+            if (contents_error) {
+                console.error("Error fetching contents:", contents_error)
+                setMoreContents([])
+                return
+            }
+
+            setMoreContents(contents)
+        }
+
+        fetchMore()
+
+    }, [id])
+
+
+    // Show skeleton while article is loading
+    if (isLoading) {
+        return <ArticlePageSkeleton />
+    }
+
+
     if (!article) return (
         <>
             <Helmet>
@@ -69,7 +124,11 @@ export default function ArticlePage() {
                 />
             </Helmet>
 
-            <h1>Article not found</h1>
+            <div className="w-full min-h-[60vh] flex items-center justify-center">
+                <h1 className="text-2xl font-semibold">
+                    Article not found
+                </h1>
+            </div>
 
         </>
     )
@@ -161,9 +220,11 @@ export default function ArticlePage() {
 
 
                 <section className="w-full max-w-5xl  flex flex-col items-center gap-3 ">
-                    <h4 className=" text-xs md:text-sm text-white opacity-80 " > {filterCategory(article?.category)} </h4>
 
-                    <h1 className=" max-w-3xl font-semibold text-4xl tracking-wide text-center my-5 " > {article?.title} </h1>
+
+                    <h1 className=" max-w-3xl font-semibold text-2xl md:text-4xl tracking-wide text-center mt-5 " > {article?.title} </h1>
+
+                    <h4 className="max-w-3xl text-sm md:text-base text-white opacity-80 text-center mb-5 " > {article.tagline} </h4>
 
                     <h4 className=" font-normal text-sm0 md:text-base  text-white  " >By  {article.author} </h4>
                     <h4 className="text-xs md:text-sm text-white opacity-80 mb-10 " >
@@ -292,7 +353,7 @@ export default function ArticlePage() {
 
 
                         <div
-                            className="flex-1  text-[15px] leading-[170%] text-white opacity-80 article-content "
+                            className="flex-1   text-[15px] leading-[170%] text-white opacity-80 article-content "
                             dangerouslySetInnerHTML={{ __html: article.content }} />
 
                     </div>
@@ -300,13 +361,25 @@ export default function ArticlePage() {
 
 
 
-                    <div className="w-full max-w-5xl  bg-amber-400 mt-10 grid grid-cols-4
-                 place-items-center justify-items-center gap-5 "  >
+                    <div className="w-full max-w-5xl   mt-20 grid grid-cols-2 md:grid-cols-4
+                 place-items-center justify-items-center gap-3 md:gap-5 "  >
+                        {moreContents === null ? (
 
-                        <ReadMoreCard />
-                        <ReadMoreCard />
-                        <ReadMoreCard />
-                        <ReadMoreCard />
+                            // Loading skeletons
+                            Array.from({ length: 4 }).map((_, index) => (
+                                <ReadMoreCardSkeleton key={index} />
+                            ))
+
+                        ) : (
+
+                            moreContents.map((data) => (
+                                <ReadMoreCard
+                                    key={data.id}
+                                    data={data}
+                                />
+                            ))
+
+                        )}
 
                     </div>
 

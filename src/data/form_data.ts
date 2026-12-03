@@ -3,10 +3,6 @@ import { customSelectTypes } from "../types/types";
 
 export const categoryOptions: customSelectTypes[] = [
     {
-        label: "",
-        value: ""
-    },
-    {
         label: "Machine Learning",
         value: "MACHINE_LEARNING"
     },
