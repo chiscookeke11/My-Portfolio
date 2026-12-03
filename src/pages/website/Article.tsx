@@ -134,7 +134,7 @@ export default function ArticlePage() {
     )
 
 
-    const pageTitle = `${article.title} | Chinedu Emmanuel Okeke`;
+    const pageTitle = `${article.title} | Chinedu Okeke`;
 
     const pageDescription =
         article.tagline ||
@@ -183,7 +183,7 @@ export default function ArticlePage() {
                 <meta property="og:image" content={previewImage} />
                 <meta property="og:image:alt" content={article.title} />
                 <meta property="og:image:type" content="image/jpeg" />
-
+                han
                 {/* Article metadata */}
                 <meta property="article:author" content="Chinedu Emmanuel Okeke" />
                 <meta property="article:section" content={category} />

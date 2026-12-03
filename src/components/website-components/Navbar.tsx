@@ -51,9 +51,9 @@ export default function Navbar() {
 ${isScrolled ? "border-b border-white/15 bg-white/2 backdrop-blur-3xl " : ""}
         `}  >
 
-            <a href={"/"}  >
+            <Link to={"/"}  >
                 Okeke Chinedu
-            </a>
+            </Link>
 
 
 
