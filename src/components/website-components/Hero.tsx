@@ -121,7 +121,7 @@ export default function Hero() {
                 } as React.CSSProperties}
             >
                 <img
-                    src="/landing_page_images/image_5.png"
+                    src="/landing_page_images/BEN_8757.jpg"
                     alt="image 5"
                     className="w-full h-full object-center object-cover"
                 />
