@@ -372,7 +372,7 @@ export default function ArticlePage() {
 
                         ) : (
 
-                            moreContents.map((data) => (
+                            moreContents.slice(0, 4).map((data) => (
                                 <ReadMoreCard
                                     key={data.id}
                                     data={data}
