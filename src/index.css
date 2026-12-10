@@ -125,11 +125,38 @@ body {
 }
 
 /* Preserve code formatting */
+
+/* Code blocks */
 .article-content pre {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  border: 1px solid #374151;
+  border-radius: 0.75rem;
   overflow-x: auto;
   white-space: pre;
+  font-size: 0.9rem;
+  line-height: 1.8;
 }
 
-.article-content code {
+/* Code inside code blocks */
+.article-content pre code {
+  color: #93c5fd;
+  font-family: "Fira Code", "Consolas", monospace;
+  font-size: inherit;
+  overflow-wrap: normal;
+  background: transparent;
+  padding: 0;
+}
+
+/* Inline code */
+.article-content :not(pre) > code {
+  color: #c084fc;
+  background: rgba(192, 132, 252, 0.12);
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.3rem;
+  font-family: "Fira Code", "Consolas", monospace;
+  font-size: 0.88em;
   overflow-wrap: anywhere;
 }
