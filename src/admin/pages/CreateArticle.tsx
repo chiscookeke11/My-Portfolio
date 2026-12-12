@@ -6,7 +6,7 @@ import { BiFolder, BiSave, BiSend, BiUpload, BiUser, BiX } from "react-icons/bi"
 import { CgTag } from "react-icons/cg";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
-import { BsImage, BsInstagram, BsLinkedin, BsThreads, BsTiktok, BsTwitter, BsYoutube } from "react-icons/bs";
+import { BsGithub, BsImage, BsInstagram, BsLinkedin, BsThreads, BsTiktok, BsTwitter, BsYoutube } from "react-icons/bs";
 import { FaFacebook } from "react-icons/fa";
 import { Knowledge_content } from "../../types/types";
 import { categoryOptions } from "../../data/form_data";
@@ -33,6 +33,7 @@ export default function CreateArticle() {
         tiktok_link: "",
         youtube_link: "",
         facebook_link: "",
+        github_link: "",
         title: "",
         instagram_link: "",
         linkedin_link: "",
@@ -211,6 +212,7 @@ export default function CreateArticle() {
                 instagram_link: formValues.instagram_link,
                 linkedin_link: formValues.linkedin_link,
                 X_link: formValues.X_link,
+                github_link: formValues.github_link,
                 modified_at: formValues.modified_at,
             })
 
@@ -240,6 +242,7 @@ export default function CreateArticle() {
             instagram_link: "",
             linkedin_link: "",
             X_link: "",
+            github_link: "",
             modified_at: new Date()
         })
 
@@ -280,6 +283,7 @@ export default function CreateArticle() {
                 instagram_link: formValues.instagram_link,
                 linkedin_link: formValues.linkedin_link,
                 X_link: formValues.X_link,
+                github_link: formValues.github_link,
                 modified_at: formValues.modified_at,
             })
 
@@ -588,6 +592,20 @@ export default function CreateArticle() {
                         value={formValues.slide_link}
                         leftIcon={
                             <BsYoutube size={15} />
+                        }
+                    />
+
+
+                    {/* Github link input */}
+                    <CustomInput
+                        label="Github Link"
+                        placeholder="Paste the Github link"
+                        type="url"
+                        name="github_link"
+                        onChange={handleChange}
+                        value={formValues.github_link}
+                        leftIcon={
+                            <BsGithub size={15} />
                         }
                     />
 
