@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { data, Link, useParams } from "react-router-dom"
 import { supabase } from "../../utils/supabase"
 import { Knowledge_content, Knowledge_content_Preview } from "../../types/types"
-import { BsInstagram, BsThreads, BsTiktok, BsTwitterX, BsYoutube } from "react-icons/bs"
+import { BsGithub, BsInstagram, BsThreads, BsTiktok, BsTwitterX, BsYoutube } from "react-icons/bs"
 import { FaFacebook } from "react-icons/fa"
 import { LiaLinkedinIn } from "react-icons/lia"
 import { BiSlideshow } from "react-icons/bi"
@@ -345,6 +345,18 @@ export default function ArticlePage() {
                             text-sm font-semibold tracking-wide rounded-sm cursor-pointer "
                                 >
                                     <BiSlideshow size={15} />
+                                </Link>
+                            )}
+
+
+                            {article?.github_link && (
+                                <Link
+                                    target="_blank"
+                                    to={article?.github_link}
+                                    className="w-fit ml-auto px-3 py-2 bg-white text-black
+                            text-sm font-semibold tracking-wide rounded-sm cursor-pointer "
+                                >
+                                    <BsGithub size={15} />
                                 </Link>
                             )}
 

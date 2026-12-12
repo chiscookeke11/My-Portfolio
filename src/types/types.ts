@@ -52,6 +52,7 @@ export interface Knowledge_content {
     youtube_link: string
     slide_link: string
     tiktok_link: string
+    github_link: string
     content: string
     category: "Machine Learning" | "Data Privacy" | "AI Engineering" | ""
     created_at?: Date
