@@ -32,6 +32,10 @@ export default function Projects() {
 
 
 
+    const sortedProjects = [...project_data].sort(
+        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+    );
+
 
 
     return (
@@ -105,7 +109,7 @@ export default function Projects() {
 
                     <div className="w-full flex overflow-x-auto scrollbar-hide gap-1.5 py-4  " >
                         {
-                            project_data.slice(6).map((project, i) => (
+                            sortedProjects.slice(6).map((project, i) => (
                                 <ProjectCard project={project} />
                             ))
                         }
@@ -129,7 +133,7 @@ export default function Projects() {
                         </thead>
 
                         <tbody>
-                            {project_data.map((item, index) => (
+                            {sortedProjects.map((item, index) => (
                                 <tr
                                     onClick={() => navigate(`/projects/${item.id}`)}
                                     key={item.id ?? index}

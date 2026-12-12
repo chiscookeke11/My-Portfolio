@@ -10,19 +10,19 @@ export const experience_data: Experience[] = [
     {
         title: "Data Privacy Ambassador",
         logo: "/logos/nigeria_data_protection_bureau_ndpb_logo.jpeg",
-        duration: "May 2026 - Present",
+        duration: "May 2026 - November 2026",
         company_name: "Nigeria Data Protection Commission - NDPC"
     },
     {
         title: "Lead Software Developer",
         logo: "/logos/thegreyitlogo.webp",
-        duration: "Aug 2025 - Present",
+        duration: "Aug 2025 - November 2026",
         company_name: "TheGreyIT"
     },
     {
         title: "Open Source Contributor",
         logo: "/logos/drips_logo.jpg",
-        duration: "Feb 2026 - Present",
+        duration: "Feb 2026 - November 2026",
         company_name: "Drips"
     },
     {
@@ -64,7 +64,7 @@ export const experience_data: Experience[] = [
     {
         title: "Website Development Instructor",
         logo: "/logos/Roarlogo.webp",
-        duration: "Aug 2025 - Sept 2025",
+        duration: "Aug 2025 - December 2026",
         company_name: "Roar Hub UNN"
     },
     {
