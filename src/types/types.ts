@@ -15,6 +15,7 @@ export interface Projects {
     impact: string,
     technology: string[],
     url: string
+    date: string
 }
 
 

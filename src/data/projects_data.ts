@@ -5,6 +5,7 @@ import { Projects } from "../types/types";
 export const project_data: Projects[] = [
     {
         id: "1",
+        date: "2024-06-30",
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1735702750/chrome_wxFd23u05i_sohlie.mp4",
         sector: ["Fintech", "Blockchain"],
         title: "Graso",
@@ -23,6 +24,7 @@ Using React, Tailwind CSS, and React Hook Form, I developed interface components
 
     {
         id: "2",
+        date: "2026-07-30",
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1786572544/mwunrkpsgbm9amv0cdf9.mp4",
         sector: ["Fintech", "Blockchain"],
         title: "Uniogate",
@@ -44,6 +46,7 @@ Working within a six-member team, I contribute to the development of the product
 
     {
         id: "3",
+        date: "2026-03-20",
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1786572552/edftytsgth1kkaosoab8.mp4",
         sector: ["EdTech"],
         title: "TheGreyIT Website",
@@ -73,6 +76,7 @@ Working within a six-member team, I contribute to the development of the product
 
     {
         id: "4",
+        date: "2026-02-30",
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1786572541/nv7ietc6biqwm0aiowdj.mp4",
         sector: ["Fintech", "Business"],
         title: "SmartBiz AI",
@@ -93,6 +97,7 @@ The project was developed collaboratively within a four-member team.`,
 
     {
         id: "5",
+        date: "2025-08-30",
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1764436167/quswpkokbjvvet9gdssb.mp4",
         sector: ["Events", "Web3"],
         title: "EthEnugu",
@@ -122,6 +127,7 @@ Built with Next.js and TypeScript, the website combines reusable interface compo
 
     {
         id: "6",
+        date: "2025-09-30",
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1764436360/nbduz8ojbqobtvuexruu.mp4",
         sector: ["eTourism", "Tourism"],
         title: "Lagos Rhythm",
@@ -148,6 +154,7 @@ Built with Next.js and TypeScript, the platform combines a responsive interface 
 
     {
         id: "7",
+        date: "2026-01-30",
         briefDescription: "Lion Science Park UNN is an innovation hub focused on fostering research, entrepreneurship, technology development, and collaboration between innovators, researchers, and industry.",
         gallery: [],
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1791525079/vvxpye2mcwqtgkyzi9yr.mp4",
@@ -174,6 +181,7 @@ The project was developed independently, covering both the frontend experience a
 
     {
         id: "8",
+        date: "2026-03-30",
         briefDescription: "Somahorse Nexus is an AI talent and solutions platform connecting verified African talent with businesses seeking industry-specific AI solutions, from talent assessment and team matching to project delivery.",
         gallery: [],
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1791525372/keujpftrpkytgzhwjvro.mp4",
@@ -201,6 +209,7 @@ The platform is designed to make AI services, talent capabilities, and project d
 
     {
         id: "9",
+        date: "2026-02-30",
         briefDescription: "Offline Bridge explores ways to make digital financial services more accessible through offline-friendly experiences and USSD-based interactions, connecting blockchain-enabled financial services with users who may have limited internet access.",
         gallery: [],
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1791526247/cejkhpn7mqenyollzkvp.mp4",
@@ -226,6 +235,7 @@ The website introduces the platform and presents its features through a responsi
 
     {
         id: "10",
+        date: "2026-11-30",
         briefDescription: "Tech Girls Squad is a STEM advocacy initiative by Tech4Dev, delivered through Women Techsters, that uses engaging stories and relatable characters to inspire African girls to explore technology and imagine themselves as future innovators.",
         gallery: [],
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1791526420/kkswqxl7v3tep8kxelea.mp4",
@@ -252,6 +262,7 @@ Its design combines storytelling, book showcases, impact highlights, and clear c
 
     {
         id: "11",
+        date: "2025-11-30",
         briefDescription: "Blockchain Career Expo is an event platform focused on connecting people with career opportunities, industry insights, and professional networking within the blockchain ecosystem.",
         gallery: [],
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1764437048/lusxu8wpr72imiq2ifg9.mp4",
@@ -277,6 +288,7 @@ The website was developed independently using Next.js and Tailwind CSS, with a f
 
     {
         id: "12",
+        date: "2026-02-30",
         briefDescription: "A backend service that analyzes blog comments using sentiment analysis to identify the emotional tone of reader feedback and make comment data easier to interpret.",
         gallery: [],
         image: "https://res.cloudinary.com/dwedz2laa/image/upload/v1791732018/hjqlbgult3gjsxreu0op.png",
@@ -303,6 +315,7 @@ The project demonstrates how an API can combine text analysis and database integ
 
     {
         id: "13",
+        date: "2026-04-30",
         briefDescription: "Ivora AI is an AI-powered customer support platform that combines conversational AI with telecom infrastructure to automate voice interactions, understand customer requests, and resolve support issues in real time.",
         gallery: [],
         image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1791734392/uif46uotiebu6vqruaro.mp4",
@@ -330,6 +343,7 @@ The website presents Ivora AI's vision, core features, system architecture, and 
 
     {
         id: "14",
+        date: "2026-11-30",
         title: "Raggy",
         briefDescription: "Raggy is a local-first, transparent Retrieval-Augmented Generation (RAG) application. Upload documents, ask questions, and inspect the entire process behind every response, including retrieved chunks, similarity scores, prompts, and execution timings.",
         gallery: [],
