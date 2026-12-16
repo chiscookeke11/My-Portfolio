@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js"
+import { project_data } from "../src/data/projects_data";
 
 const supabase = createClient(
     process.env.SUPABASE_URL!,
@@ -7,7 +8,10 @@ const supabase = createClient(
 
 const SITE = "https://www.okekechinedu.xyz"
 const AUTHOR = "Chinedu Emmanuel Okeke"
-const DEFAULT_IMAGE = `${SITE}/og-default.jpg` // must be an absolute URL
+const DEFAULT_IMAGE = `${SITE}/og-image.png` // must be an absolute URL
+
+const isVideo = (url: string) =>
+    /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
 
 const esc = (s = "") =>
     s.replace(/&/g, "&amp;").replace(/"/g, "&quot;")
@@ -37,18 +41,25 @@ export default async function handler(req: any, res: any) {
     }
 
     if (type === "project") {
-        // adjust table/columns to match your projects data source
-        const { data } = await supabase
-            .from("projects")
-            .select("title, description, image_url, id")
-            .eq("id", id)
-            .maybeSingle()
+        const project = project_data.find(
+            (item) => item.id === String(id)
+        );
 
-        if (data) {
-            title = `${data.title} | ${AUTHOR}`
-            description = data.description
-            image = data.image_url || DEFAULT_IMAGE
-            url = `${SITE}/projects/${data.id}`
+        if (project) {
+            title = `${project.title} | ${AUTHOR}`;
+
+            description =
+                project.briefDescription ||
+                `Explore ${project.title}, a software engineering project by ${AUTHOR}.`;
+
+            // Videos cannot be used as Open Graph preview images.
+            image = isVideo(project.image)
+                ? DEFAULT_IMAGE
+                : project.image.startsWith("http")
+                    ? project.image
+                    : `${SITE}${project.image.startsWith("/") ? "" : "/"}${project.image}`;
+
+            url = `${SITE}/projects/${project.id}`;
         }
     }
 
@@ -59,13 +70,18 @@ export default async function handler(req: any, res: any) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${esc(url)}" />
-  <meta property="og:type" content="${type === "knowledge" ? "article" : "website"}" />
-  <meta property="og:site_name" content="${AUTHOR}" />
+  <meta property="og:type" content="${type === "knowledge" || type === "project" ? "article" : "website"}" />
+  <meta property="og:site_name" content="${esc(AUTHOR)}" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(url)}" />
   <meta property="og:image" content="${esc(image)}" />
+  <meta property="og:image:alt" content="${esc(title)}" />
+
+
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Chisco_js" />
+  <meta name="twitter:creator" content="@Chisco_js" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${esc(image)}" />
