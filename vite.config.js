@@ -2,53 +2,85 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
-import sitemap from 'vite-plugin-sitemap'
 import { createClient } from '@supabase/supabase-js'
 import { project_data } from './src/data/projects_data'
 
 export default defineConfig(async ({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
+  if (!env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_PUBLISHABLE_KEY) {
+    throw new Error('Missing Supabase environment variables')
+  }
+
   const supabase = createClient(
     env.VITE_SUPABASE_URL,
     env.VITE_SUPABASE_PUBLISHABLE_KEY
   )
 
-  // Fetch published Knowledge Hub articles
+  // Fetch published articles
   const { data: articles, error } = await supabase
     .from('knowledge_hub')
     .select('id')
     .eq('status', 'Published')
 
   if (error) {
-    throw new Error(`Failed to fetch Knowledge Hub articles: ${error.message}`)
+    throw new Error(`Failed to fetch articles: ${error.message}`)
   }
 
-  const knowledgeRoutes = (articles || []).map(
-    (article) => `/knowledge/${article.id}`
-  )
+  // Collect all website routes
+  const routes = [
+    '/',
+    '/about',
+    '/projects',
+    '/articles',
+    '/knowledge-hub',
+    '/contact',
+    ...project_data.map((project) => `/projects/${project.id}`),
+    ...(articles || []).map((article) => `/knowledge/${article.id}`),
+  ]
+
+  // Remove duplicate routes
+  const uniqueRoutes = [...new Set(routes)]
+
+  // Escape XML special characters
+  const escapeXml = (value) =>
+    value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;')
+
+  // Generate minimal sitemap XML
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${uniqueRoutes
+      .map(
+        (route) => `  <url>
+    <loc>${escapeXml(`https://www.okekechinedu.xyz${route}`)}</loc>
+  </url>`
+      )
+      .join('\n')}
+</urlset>`
+
+  // Custom Vite plugin
+  const sitemapPlugin = {
+    name: 'generate-sitemap',
+
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: sitemapXml,
+      })
+    },
+  }
 
   return {
     plugins: [
       react(),
       tailwindcss(),
-      sitemap({
-        hostname: 'https://www.okekechinedu.xyz',
-        dynamicRoutes: [
-          '/',
-          '/about',
-          '/projects',
-          '/articles',
-          '/knowledge-hub',
-          '/contact',
-
-          // Individual project pages
-          ...project_data.map((project) => `/projects/${project.id}`),
-
-          // Published Knowledge Hub articles
-          ...knowledgeRoutes,
-        ],
-      }),
+      sitemapPlugin,
     ],
   }
 })
