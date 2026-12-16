@@ -31,5 +31,9 @@
       "source": "/((?!api/|sitemap\\.xml|robots\\.txt|.*\\..*).*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "proxy": {
+    "entrypoint": "proxy.ts",
+    "matcher": ["/knowledge/:path*"]
+  }
 }
