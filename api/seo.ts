@@ -1,10 +1,6 @@
 import { createClient } from "@supabase/supabase-js"
 import { project_data } from "../src/data/projects_data";
 
-const supabase = createClient(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_ANON_KEY!
-)
 
 const SITE = "https://www.okekechinedu.xyz"
 const AUTHOR = "Chinedu Emmanuel Okeke"
@@ -25,18 +21,34 @@ export default async function handler(req: any, res: any) {
     let url = SITE
 
     if (type === "knowledge") {
-        const { data } = await supabase
+        const supabaseUrl = process.env.SUPABASE_URL;
+        const supabaseKey = process.env.SUPABASE_ANON_KEY;
+
+        if (!supabaseUrl || !supabaseKey) {
+            console.error("Missing Supabase environment variables");
+
+            return res.status(500).send("Server configuration error");
+        }
+
+        const supabase = createClient(supabaseUrl, supabaseKey);
+
+        const { data, error } = await supabase
             .from("knowledge_hub")
             .select("title, tagline, image_url, id")
             .eq("id", id)
             .eq("status", "Published")
-            .maybeSingle()
+            .maybeSingle();
+
+        if (error) {
+            console.error("Knowledge Hub lookup failed:", error);
+            return res.status(500).send("Unable to retrieve article metadata");
+        }
 
         if (data) {
-            title = `${data.title} | ${AUTHOR}`
-            description = data.tagline || `Read ${data.title} by ${AUTHOR}.`
-            image = data.image_url || DEFAULT_IMAGE
-            url = `${SITE}/knowledge/${data.id}`
+            title = `${data.title} | ${AUTHOR}`;
+            description = data.tagline || `Read ${data.title} by ${AUTHOR}.`;
+            image = data.image_url || DEFAULT_IMAGE;
+            url = `${SITE}/knowledge/${data.id}`;
         }
     }
 
