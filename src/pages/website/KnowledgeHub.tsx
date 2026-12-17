@@ -150,7 +150,7 @@ export default function KnowledgeHub() {
                         setPaymentError("");
                         setIsCoffeeModalOpen(true);
                     }}
-                    className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-white text-black px-5 py-3 font-semibold shadow-xl hover:bg-white/90 transition-colors"
+                    className="fixed cursor-pointer bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-white text-black px-5 py-3 font-semibold shadow-xl hover:bg-white/90 transition-colors"
                     aria-haspopup="dialog"
                     aria-expanded={isCoffeeModalOpen}
                 >
@@ -207,11 +207,10 @@ export default function KnowledgeHub() {
                                                     setPaymentError("");
                                                 }}
                                                 aria-pressed={!useCustomAmount && selectedAmount === amount}
-                                                className={`rounded-lg border px-2 py-3 text-sm md:text-base transition-colors ${
-                                                    !useCustomAmount && selectedAmount === amount
-                                                        ? "bg-white text-black border-white"
-                                                        : "border-white/20 text-white hover:border-white/60"
-                                                }`}
+                                                className={`rounded-lg border px-2 py-3 text-sm md:text-base transition-colors ${!useCustomAmount && selectedAmount === amount
+                                                    ? "bg-white text-black border-white"
+                                                    : "border-white/20 text-white hover:border-white/60"
+                                                    }`}
                                             >
                                                 {amount} USDT
                                             </button>
@@ -225,9 +224,8 @@ export default function KnowledgeHub() {
                                             setPaymentError("");
                                         }}
                                         aria-pressed={useCustomAmount}
-                                        className={`text-sm underline underline-offset-4 self-center ${
-                                            useCustomAmount ? "text-white" : "text-white/60 hover:text-white"
-                                        }`}
+                                        className={`text-sm underline underline-offset-4 self-center ${useCustomAmount ? "text-white" : "text-white/60 hover:text-white"
+                                            }`}
                                     >
                                         Enter a custom amount
                                     </button>
