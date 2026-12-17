@@ -26,7 +26,12 @@ export default function Services() {
         setIsCreatingInvoice(true);
 
         try {
-            const response = await fetch("/api/cryptomus/create-invoice", {
+            const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+            if (!apiBaseUrl) {
+                throw new Error("Payment API is not configured. Please try again later.");
+            }
+
+            const response = await fetch(`${apiBaseUrl}/api/cryptomus/create-invoice`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
