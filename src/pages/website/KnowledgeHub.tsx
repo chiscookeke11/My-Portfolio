@@ -6,15 +6,16 @@ import KnowledgeCardSkeleton from "../../components/website-components/Knowledge
 import { categoryOptions } from "../../data/form_data";
 import { Helmet } from "react-helmet-async";
 
-
-
+const presetAmounts = ["2", "5", "10", "20"];
 
 export default function KnowledgeHub() {
-
-    const [content, setContent] = useState<null | Knowledge_content_Preview[]>(null)
+    const [content, setContent] = useState<null | Knowledge_content_Preview[]>(null);
     const [selectedCategory, setSelectedCategory] = useState("All");
-
-
+    const [selectedAmount, setSelectedAmount] = useState("5");
+    const [customAmount, setCustomAmount] = useState("");
+    const [useCustomAmount, setUseCustomAmount] = useState(false);
+    const [isCreatingInvoice, setIsCreatingInvoice] = useState(false);
+    const [paymentError, setPaymentError] = useState("");
 
     const getKnowledgeContent = async () => {
         const { data, error } = await supabase
@@ -32,52 +33,64 @@ export default function KnowledgeHub() {
     };
 
     useEffect(() => {
+        getKnowledgeContent();
+    }, []);
 
-        getKnowledgeContent()
-
-    }, [])
-
-
-
-    // Filter articles based on selected category
     const filteredContent = useMemo(() => {
-
         if (!content) return [];
+        if (selectedCategory === "All") return content;
 
-        if (selectedCategory === "All") {
-            return content;
-        }
-
-        return content.filter(
-            (article) => article.category === selectedCategory
-        );
-
+        return content.filter((article) => article.category === selectedCategory);
     }, [content, selectedCategory]);
 
+    const handleCoffeeSupport = async () => {
+        const amount = useCustomAmount ? customAmount.trim() : selectedAmount;
+        const numericAmount = Number(amount);
 
+        if (!amount || !Number.isFinite(numericAmount) || numericAmount < 1 || numericAmount > 500) {
+            setPaymentError("Please enter an amount between 1 and 500 USDT.");
+            return;
+        }
+
+        if (!/^\d+(\.\d{1,2})?$/.test(amount)) {
+            setPaymentError("Please use a valid amount with no more than two decimal places.");
+            return;
+        }
+
+        setPaymentError("");
+        setIsCreatingInvoice(true);
+
+        try {
+            const response = await fetch("/api/cryptomus/create-invoice", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ amount }),
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.paymentUrl) {
+                throw new Error(result.error || "Unable to start the payment. Please try again.");
+            }
+
+            window.location.assign(result.paymentUrl);
+        } catch (error) {
+            setPaymentError(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+            setIsCreatingInvoice(false);
+        }
+    };
 
     return (
-
-
         <>
-
             <Helmet>
                 <title>Knowledge Hub | Chinedu Okeke</title>
-
                 <meta
                     name="description"
                     content="Explore insights, articles, and practical knowledge on AI Engineering, Machine Learning, Data Protection, Software Engineering, and emerging technologies."
                 />
-
                 <meta name="author" content="Chinedu Emmanuel Okeke" />
                 <meta name="robots" content="index, follow, max-image-preview:large" />
-
-                <link
-                    rel="canonical"
-                    href="https://www.okekechinedu.xyz/knowledge-hub"
-                />
-
-                {/* Open Graph */}
+                <link rel="canonical" href="https://www.okekechinedu.xyz/knowledge-hub" />
                 <meta property="og:type" content="website" />
                 <meta property="og:site_name" content="Chinedu Emmanuel Okeke" />
                 <meta property="og:title" content="Knowledge Hub | Chinedu Okeke" />
@@ -85,12 +98,7 @@ export default function KnowledgeHub() {
                     property="og:description"
                     content="Explore insights, articles, and practical knowledge on AI Engineering, Machine Learning, Data Protection, Software Engineering, and emerging technologies."
                 />
-                <meta
-                    property="og:url"
-                    content="https://www.okekechinedu.xyz/knowledge-hub"
-                />
-
-                {/* Twitter */}
+                <meta property="og:url" content="https://www.okekechinedu.xyz/knowledge-hub" />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:site" content="@Chisco_js" />
                 <meta name="twitter:creator" content="@Chisco_js" />
@@ -101,72 +109,125 @@ export default function KnowledgeHub() {
                 />
             </Helmet>
 
-
-
-            <div className="w-full px-[4%] flex flex-col items-start gap-20 md:gap-28  py-2 md:py-20  " >
-
-                <div className="w-full max-w-375 mx-auto flex flex-col md:flex-row items-start
-              md:items-center justify-between gap-5 " >
-                    <h2 className=" text-4xl  md:text-7xl  " >Knowledge Hub</h2>
+            <div className="w-full px-[4%] flex flex-col items-start gap-20 md:gap-28 py-2 md:py-20">
+                <div className="w-full max-w-375 mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                    <h2 className="text-4xl md:text-7xl">Knowledge Hub</h2>
 
                     <select
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
                         className="bg-white text-black w-fit ml-auto px-1 md:px-4 py-2 cursor-pointer outline-none"
                     >
-
                         <option value="All">All Categories</option>
-
                         {categoryOptions.map((option) => (
-                            <option
-                                key={option.value}
-                                value={option.value}
-                            >
+                            <option key={option.value} value={option.value}>
                                 {option.label}
                             </option>
                         ))}
-
                     </select>
                 </div>
 
-
-
-                <div className="w-full px-4 md:px-0  max-w-375 mx-auto grid grid-cols-1 md:grid-cols-3
-             gap-7 gap-y-10 place-items-center justify-center  " >
+                <div className="w-full px-4 md:px-0 max-w-375 mx-auto grid grid-cols-1 md:grid-cols-3 gap-7 gap-y-10 place-items-center justify-center">
                     {content === null ? (
-
-                        // Loading skeletons
                         Array.from({ length: 6 }).map((_, index) => (
                             <KnowledgeCardSkeleton key={index} />
                         ))
-
                     ) : filteredContent.length > 0 ? (
-
-                        // Display filtered articles
-                        filteredContent.map((c) => (
-                            <KnowledgeCard
-                                data={c}
-                                key={c.id}
-                            />
+                        filteredContent.map((article) => (
+                            <KnowledgeCard data={article} key={article.id} />
                         ))
-
                     ) : (
-
                         <p className="col-span-full text-center text-gray-500">
                             No articles available in this category.
                         </p>
-
                     )}
                 </div>
 
+                <section className="w-full max-w-375 mx-auto px-4 md:px-0">
+                    <div className="max-w-3xl mx-auto border border-white/15 bg-[#101010] rounded-2xl p-6 md:p-10 flex flex-col items-center text-center gap-5">
+                        <div className="text-3xl" aria-hidden="true">☕</div>
+                        <div className="flex flex-col gap-2">
+                            <h2 className="text-2xl md:text-3xl font-semibold">Enjoying what I share?</h2>
+                            <p className="text-white/70 leading-relaxed">
+                                I enjoy learning, building, and sharing what I discover along the way.
+                                If any of my articles or resources have been helpful, you can support
+                                my work with a coffee.
+                            </p>
+                        </div>
 
+                        <div className="w-full max-w-md flex flex-col gap-4">
+                            <p className="text-sm text-white/60">Choose an amount to contribute</p>
+                            <div className="grid grid-cols-4 gap-2">
+                                {presetAmounts.map((amount) => (
+                                    <button
+                                        key={amount}
+                                        type="button"
+                                        onClick={() => {
+                                            setUseCustomAmount(false);
+                                            setSelectedAmount(amount);
+                                            setPaymentError("");
+                                        }}
+                                        aria-pressed={!useCustomAmount && selectedAmount === amount}
+                                        className={`rounded-lg border px-3 py-3 text-sm md:text-base transition-colors ${
+                                            !useCustomAmount && selectedAmount === amount
+                                                ? "bg-white text-black border-white"
+                                                : "border-white/20 text-white hover:border-white/60"
+                                        }`}
+                                    >
+                                        {amount} USDT
+                                    </button>
+                                ))}
+                            </div>
 
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setUseCustomAmount(true);
+                                    setPaymentError("");
+                                }}
+                                aria-pressed={useCustomAmount}
+                                className={`text-sm underline underline-offset-4 self-center ${
+                                    useCustomAmount ? "text-white" : "text-white/60 hover:text-white"
+                                }`}
+                            >
+                                Enter a custom amount
+                            </button>
 
+                            {useCustomAmount && (
+                                <label className="flex flex-col items-start gap-2 text-sm text-white/70">
+                                    Custom amount (USDT)
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        max="500"
+                                        step="0.01"
+                                        value={customAmount}
+                                        onChange={(event) => setCustomAmount(event.target.value)}
+                                        placeholder="e.g. 7.50"
+                                        className="w-full rounded-lg bg-black border border-white/20 px-4 py-3 text-white outline-none focus:border-white/60"
+                                    />
+                                </label>
+                            )}
 
+                            {paymentError && (
+                                <p role="alert" className="text-sm text-red-400">{paymentError}</p>
+                            )}
 
-
+                            <button
+                                type="button"
+                                onClick={handleCoffeeSupport}
+                                disabled={isCreatingInvoice}
+                                className="w-full rounded-lg bg-white text-black font-semibold px-5 py-3 hover:bg-white/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                            >
+                                {isCreatingInvoice ? "Preparing payment..." : "☕ Buy me a coffee"}
+                            </button>
+                            <p className="text-xs text-white/45">
+                                Payments are processed securely by Cryptomus in USDT. Contributions are optional and any amount is appreciated.
+                            </p>
+                        </div>
+                    </div>
+                </section>
             </div>
-
         </>
-    )
+    );
 }
