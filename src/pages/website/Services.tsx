@@ -36,10 +36,22 @@ export default function Services() {
                     projectDetails: projectDetails.trim(),
                 }),
             });
-            const result = await response.json();
+
+            const responseText = await response.text();
+
+            let result;
+            try {
+                result = responseText ? JSON.parse(responseText) : {};
+            } catch {
+                throw new Error(
+                    `Server returned an invalid response (${response.status}). Please try again.`
+                );
+            }
 
             if (!response.ok || !result.paymentUrl) {
-                throw new Error(result.error || "Unable to create the payment invoice.");
+                throw new Error(
+                    result.error || `Unable to create invoice (${response.status}).`
+                );
             }
 
             window.location.assign(result.paymentUrl);
