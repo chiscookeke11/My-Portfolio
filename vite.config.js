@@ -34,6 +34,7 @@ export default defineConfig(async ({ mode }) => {
     '/projects',
     '/articles',
     '/knowledge-hub',
+    '/services',
     '/contact',
     ...project_data.map((project) => `/projects/${project.id}`),
     ...(articles || []).map((article) => `/knowledge/${article.id}`),
