@@ -17,7 +17,13 @@ export default async function handler(req: any, res: any) {
         return res.status(500).json({ error: "Webhook is not configured." });
     }
 
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+    let body: any;
+    try {
+        body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+    } catch {
+        return res.status(400).json({ error: "Invalid JSON payload." });
+    }
+
     if (!body || typeof body !== "object" || typeof body.sign !== "string") {
         return res.status(400).json({ error: "Invalid webhook payload." });
     }
@@ -27,25 +33,28 @@ export default async function handler(req: any, res: any) {
     const received = Buffer.from(sign, "hex");
     const expected = Buffer.from(expectedSign, "hex");
 
-    if (
-        received.length !== expected.length ||
-        !timingSafeEqual(received, expected)
-    ) {
+    if (received.length !== expected.length || !timingSafeEqual(received, expected)) {
         console.warn("Rejected Cryptomus webhook with an invalid signature.");
         return res.status(401).json({ error: "Invalid webhook signature." });
     }
 
-    // A coffee contribution has no digital item to unlock. A valid paid event
-    // is acknowledged here; payment records can be added later if desired.
     if (payload.status === "paid" || payload.status === "paid_over") {
-        console.info("Cryptomus coffee contribution confirmed.", {
+        console.info("Cryptomus service payment confirmed.", {
             orderId: payload.order_id,
             amount: payload.amount,
             currency: payload.currency,
             paymentAmount: payload.payment_amount,
             txid: payload.txid,
+            additionalData: payload.additional_data,
+        });
+    } else {
+        console.info("Cryptomus service payment update.", {
+            orderId: payload.order_id,
+            status: payload.status,
         });
     }
 
+    // Acknowledge only after signature verification. Persisting orders requires
+    // a database destination; this endpoint currently records verified events in logs.
     return res.status(200).json({ message: "Webhook received." });
 }
