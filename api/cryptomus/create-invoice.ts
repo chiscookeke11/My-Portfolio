@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import { services } from "../../src/data/services";
 
 const SITE_URL = process.env.SITE_URL || "https://www.okekechinedu.xyz";
 
@@ -21,28 +22,39 @@ export default async function handler(req: any, res: any) {
         return res.status(500).json({ error: "Payment service is not configured yet." });
     }
 
-    const amount = String(req.body?.amount ?? "").trim();
-    const numericAmount = Number(amount);
+    const { serviceId, clientName, email, projectDetails } = req.body ?? {};
+    const service = services.find((item) => item.id === serviceId);
 
+    if (!service) {
+        return res.status(400).json({ error: "Please select a valid service." });
+    }
     if (
-        !/^\d+(\.\d{1,2})?$/.test(amount) ||
-        !Number.isFinite(numericAmount) ||
-        numericAmount < 1 ||
-        numericAmount > 500
+        typeof clientName !== "string" || clientName.trim().length < 2 || clientName.trim().length > 100 ||
+        typeof email !== "string" || email.trim().length > 254 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+        typeof projectDetails !== "string" || projectDetails.trim().length < 10 || projectDetails.trim().length > 2000
     ) {
-        return res.status(400).json({ error: "Choose an amount between 1 and 500 USDT." });
+        return res.status(400).json({ error: "Enter a valid name, email address, and project description." });
     }
 
-    const orderId = `coffee_${Date.now()}_${randomUUID()}`;
+    const orderId = `service_${Date.now()}_${randomUUID()}`;
+    const orderDetails = {
+        serviceId: service.id,
+        serviceName: service.name,
+        clientName: clientName.trim(),
+        email: email.trim(),
+        projectDetails: projectDetails.trim(),
+    };
+
     const payload = {
-        amount,
+        amount: String(service.price),
         currency: "USDT",
         order_id: orderId,
-        url_return: `${SITE_URL}/knowledge-hub?support=cancelled`,
-        url_success: `${SITE_URL}/knowledge-hub?support=success`,
+        url_return: `${SITE_URL}/services?payment=cancelled`,
+        url_success: `${SITE_URL}/services?payment=success`,
         url_callback: `${SITE_URL}/api/cryptomus/webhook`,
         lifetime: 3600,
-        additional_data: "Knowledge Hub coffee support",
+        additional_data: JSON.stringify(orderDetails),
     };
 
     try {
@@ -63,7 +75,7 @@ export default async function handler(req: any, res: any) {
             return res.status(502).json({ error: "Cryptomus could not create the payment invoice." });
         }
 
-        return res.status(200).json({ paymentUrl: result.result.url });
+        return res.status(200).json({ paymentUrl: result.result.url, orderId });
     } catch (error) {
         console.error("Cryptomus request failed:", error);
         return res.status(502).json({ error: "Unable to connect to the payment provider." });

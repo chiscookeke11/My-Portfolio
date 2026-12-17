@@ -5,6 +5,7 @@ import Projects from "./pages/website/Projects";
 import Project from "./pages/website/Project";
 import About from "./pages/website/About";
 import Contact from "./pages/website/Contact";
+import Services from "./pages/website/Services";
 import { Toaster } from "react-hot-toast";
 import SEO from "./components/SEO";
 import KnowledgeHub from "./pages/website/KnowledgeHub";
@@ -22,7 +23,6 @@ const App = () => {
       <ScrollToTop />
 
       <Routes>
-        {/* Landing page  */}
         <Route element={<WebsiteLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/knowledge-hub" element={<KnowledgeHub />} />
@@ -30,10 +30,10 @@ const App = () => {
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<Project />} />
           <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
         </Route>
 
-        {/* Admin dashboard */}
         <Route
           element={
             <DashboardProvider>

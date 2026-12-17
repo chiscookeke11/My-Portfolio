@@ -20,7 +20,10 @@ export default function Projects() {
             <div className="w-full  h-fit hidden md:grid grid-cols-1 md:grid-cols-3 place-items-center justify-items-center gap-2   ">
                 {
                     sortedProjects.slice(0, 6).map((project, i) => (
-                        <ProjectCard project={project} />
+                        <ProjectCard
+                            key={i}
+                            project={project}
+                        />
                     ))
                 }
             </div>
