@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import toast from "react-hot-toast";
@@ -15,7 +15,7 @@ export default function Services() {
 
     const paymentStatus = searchParams.get("payment");
 
-    const handlePayment = async (event: React.FormEvent<HTMLFormElement>) => {
+    const handlePayment = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (!selectedService) {
             setPaymentError("Please select a service.");
