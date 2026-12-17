@@ -16,6 +16,7 @@ export default function KnowledgeHub() {
     const [useCustomAmount, setUseCustomAmount] = useState(false);
     const [isCreatingInvoice, setIsCreatingInvoice] = useState(false);
     const [paymentError, setPaymentError] = useState("");
+    const [isCoffeeModalOpen, setIsCoffeeModalOpen] = useState(false);
 
     const getKnowledgeContent = async () => {
         const { data, error } = await supabase
@@ -143,90 +144,130 @@ export default function KnowledgeHub() {
                     )}
                 </div>
 
-                <section className="w-full max-w-375 mx-auto px-4 md:px-0">
-                    <div className="max-w-3xl mx-auto border border-white/15 bg-[#101010] rounded-2xl p-6 md:p-10 flex flex-col items-center text-center gap-5">
-                        <div className="text-3xl" aria-hidden="true">☕</div>
-                        <div className="flex flex-col gap-2">
-                            <h2 className="text-2xl md:text-3xl font-semibold">Enjoying what I share?</h2>
-                            <p className="text-white/70 leading-relaxed">
-                                I enjoy learning, building, and sharing what I discover along the way.
-                                If any of my articles or resources have been helpful, you can support
-                                my work with a coffee.
-                            </p>
-                        </div>
+                <button
+                    type="button"
+                    onClick={() => {
+                        setPaymentError("");
+                        setIsCoffeeModalOpen(true);
+                    }}
+                    className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-white text-black px-5 py-3 font-semibold shadow-xl hover:bg-white/90 transition-colors"
+                    aria-haspopup="dialog"
+                    aria-expanded={isCoffeeModalOpen}
+                >
+                    <span aria-hidden="true">☕</span>
+                    Buy me a coffee
+                </button>
 
-                        <div className="w-full max-w-md flex flex-col gap-4">
-                            <p className="text-sm text-white/60">Choose an amount to contribute</p>
-                            <div className="grid grid-cols-4 gap-2">
-                                {presetAmounts.map((amount) => (
+                {isCoffeeModalOpen && (
+                    <div
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-sm"
+                        onMouseDown={(event) => {
+                            if (event.target === event.currentTarget && !isCreatingInvoice) {
+                                setIsCoffeeModalOpen(false);
+                            }
+                        }}
+                    >
+                        <section
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="coffee-modal-title"
+                            className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#101010] p-6 md:p-8 shadow-2xl"
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setIsCoffeeModalOpen(false)}
+                                disabled={isCreatingInvoice}
+                                aria-label="Close coffee support dialog"
+                                className="absolute right-5 top-5 text-white/60 hover:text-white text-2xl disabled:opacity-40"
+                            >
+                                ×
+                            </button>
+
+                            <div className="flex flex-col items-center text-center gap-4 pt-2">
+                                <div className="text-3xl" aria-hidden="true">☕</div>
+                                <div className="flex flex-col gap-2">
+                                    <h2 id="coffee-modal-title" className="text-2xl md:text-3xl font-semibold">
+                                        Enjoying what I share?
+                                    </h2>
+                                    <p className="text-white/70 leading-relaxed">
+                                        If any of my articles or resources have been helpful, you can support my work with a coffee. Every contribution is appreciated.
+                                    </p>
+                                </div>
+
+                                <div className="w-full flex flex-col gap-4 mt-2">
+                                    <p className="text-sm text-white/60">Choose an amount to contribute</p>
+                                    <div className="grid grid-cols-4 gap-2">
+                                        {presetAmounts.map((amount) => (
+                                            <button
+                                                key={amount}
+                                                type="button"
+                                                onClick={() => {
+                                                    setUseCustomAmount(false);
+                                                    setSelectedAmount(amount);
+                                                    setPaymentError("");
+                                                }}
+                                                aria-pressed={!useCustomAmount && selectedAmount === amount}
+                                                className={`rounded-lg border px-2 py-3 text-sm md:text-base transition-colors ${
+                                                    !useCustomAmount && selectedAmount === amount
+                                                        ? "bg-white text-black border-white"
+                                                        : "border-white/20 text-white hover:border-white/60"
+                                                }`}
+                                            >
+                                                {amount} USDT
+                                            </button>
+                                        ))}
+                                    </div>
+
                                     <button
-                                        key={amount}
                                         type="button"
                                         onClick={() => {
-                                            setUseCustomAmount(false);
-                                            setSelectedAmount(amount);
+                                            setUseCustomAmount(true);
                                             setPaymentError("");
                                         }}
-                                        aria-pressed={!useCustomAmount && selectedAmount === amount}
-                                        className={`rounded-lg border px-3 py-3 text-sm md:text-base transition-colors ${
-                                            !useCustomAmount && selectedAmount === amount
-                                                ? "bg-white text-black border-white"
-                                                : "border-white/20 text-white hover:border-white/60"
+                                        aria-pressed={useCustomAmount}
+                                        className={`text-sm underline underline-offset-4 self-center ${
+                                            useCustomAmount ? "text-white" : "text-white/60 hover:text-white"
                                         }`}
                                     >
-                                        {amount} USDT
+                                        Enter a custom amount
                                     </button>
-                                ))}
+
+                                    {useCustomAmount && (
+                                        <label className="flex flex-col items-start gap-2 text-sm text-white/70">
+                                            Custom amount (USDT)
+                                            <input
+                                                type="number"
+                                                min="1"
+                                                max="500"
+                                                step="0.01"
+                                                value={customAmount}
+                                                onChange={(event) => setCustomAmount(event.target.value)}
+                                                placeholder="e.g. 7.50"
+                                                className="w-full rounded-lg bg-black border border-white/20 px-4 py-3 text-white outline-none focus:border-white/60"
+                                            />
+                                        </label>
+                                    )}
+
+                                    {paymentError && (
+                                        <p role="alert" className="text-sm text-red-400">{paymentError}</p>
+                                    )}
+
+                                    <button
+                                        type="button"
+                                        onClick={handleCoffeeSupport}
+                                        disabled={isCreatingInvoice}
+                                        className="w-full rounded-lg bg-white text-black font-semibold px-5 py-3 hover:bg-white/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                                    >
+                                        {isCreatingInvoice ? "Preparing payment..." : "☕ Continue to payment"}
+                                    </button>
+                                    <p className="text-xs text-white/45 leading-relaxed">
+                                        Payments are processed by Cryptomus in USDT. Contributions are optional and any amount is appreciated.
+                                    </p>
+                                </div>
                             </div>
-
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setUseCustomAmount(true);
-                                    setPaymentError("");
-                                }}
-                                aria-pressed={useCustomAmount}
-                                className={`text-sm underline underline-offset-4 self-center ${
-                                    useCustomAmount ? "text-white" : "text-white/60 hover:text-white"
-                                }`}
-                            >
-                                Enter a custom amount
-                            </button>
-
-                            {useCustomAmount && (
-                                <label className="flex flex-col items-start gap-2 text-sm text-white/70">
-                                    Custom amount (USDT)
-                                    <input
-                                        type="number"
-                                        min="1"
-                                        max="500"
-                                        step="0.01"
-                                        value={customAmount}
-                                        onChange={(event) => setCustomAmount(event.target.value)}
-                                        placeholder="e.g. 7.50"
-                                        className="w-full rounded-lg bg-black border border-white/20 px-4 py-3 text-white outline-none focus:border-white/60"
-                                    />
-                                </label>
-                            )}
-
-                            {paymentError && (
-                                <p role="alert" className="text-sm text-red-400">{paymentError}</p>
-                            )}
-
-                            <button
-                                type="button"
-                                onClick={handleCoffeeSupport}
-                                disabled={isCreatingInvoice}
-                                className="w-full rounded-lg bg-white text-black font-semibold px-5 py-3 hover:bg-white/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-                            >
-                                {isCreatingInvoice ? "Preparing payment..." : "☕ Buy me a coffee"}
-                            </button>
-                            <p className="text-xs text-white/45">
-                                Payments are processed securely by Cryptomus in USDT. Contributions are optional and any amount is appreciated.
-                            </p>
-                        </div>
+                        </section>
                     </div>
-                </section>
+                )}
             </div>
         </>
     );
