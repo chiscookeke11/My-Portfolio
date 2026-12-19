@@ -35,7 +35,5 @@
   "proxy": {
     "entrypoint": "proxy.ts",
     "matcher": ["/knowledge/:path*"]
-  },
-  "devCommand": "vite",
-  "framework": "vite"
+  }
 }
