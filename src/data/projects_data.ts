@@ -232,34 +232,6 @@ Combining fintech, blockchain, and USSD concepts, the project focuses on alterna
 The website introduces the platform and presents its features through a responsive web interface. Built with Next.js, TypeScript, and Tailwind CSS, it provides a structured, accessible experience across different screen sizes.`
     },
 
-
-    {
-        id: "10",
-        date: "2026-11-30",
-        briefDescription: "Tech Girls Squad is a STEM advocacy initiative by Tech4Dev, delivered through Women Techsters, that uses engaging stories and relatable characters to inspire African girls to explore technology and imagine themselves as future innovators.",
-        gallery: [],
-        image: "https://res.cloudinary.com/dwedz2laa/video/upload/v1791526420/kkswqxl7v3tep8kxelea.mp4",
-        impact: "Led frontend development, translating the initiative's mission into a responsive, engaging website. Built reusable UI components, implemented animated interactions, and developed sections showcasing the books, advocacy impact, and opportunities for donations, partnerships, and community involvement.",
-        role: "Lead Frontend Developer",
-        scope: "Frontend Leadership, UI Architecture, Responsive Design, Animation, Component Development",
-        sector: ["EdTech", "STEM Education", "Social Impact"],
-        Team: "5-member team",
-        technology: [
-            "Next.js",
-            "TypeScript",
-            "Tailwind CSS",
-            "Framer Motion"
-        ],
-        title: "Tech Girls Squad",
-        url: "https://tech-girls-squad.netlify.app/",
-        caseStudy: `Tech Girls Squad is a STEM advocacy initiative that uses storytelling to help girls across Africa see themselves as creators, innovators, and future technology leaders. Through relatable characters and engaging stories, the initiative introduces young readers to digital skills, online safety, technology careers, and inspiring role models.
-
-The website serves as the initiative's digital platform, presenting its mission, featured books, community impact, and opportunities for people and organizations to get involved. Visitors can explore the published first volume, learn about the upcoming second volume, discover school engagement activities, and find ways to support the initiative through book purchases, donations, and partnerships.
-
-Its design combines storytelling, book showcases, impact highlights, and clear calls to action to communicate the initiative's mission and encourage participation. The responsive interface makes the content accessible across desktop and mobile devices.`
-    },
-
-
     {
         id: "11",
         date: "2025-11-30",
