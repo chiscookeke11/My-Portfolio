@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
 
 const SITE = "https://www.okekechinedu.xyz";
 const NAME = "Chinedu Emmanuel Okeke";
@@ -16,10 +17,12 @@ const SEO = ({
     title = `${NAME} | Software Engineer & AI/ML Engineer`,
     description = "Software Engineer and AI/ML Engineer building scalable software, intelligent AI applications, backend systems, and developer-friendly tools.",
     image = DEFAULT_IMAGE,
-    path = "",
+    path,
     type = "website",
 }: SEOProps) => {
-    const url = `${SITE}${path}`;
+    const location = useLocation();
+    const canonicalPath = path ?? location.pathname;
+    const url = `${SITE}${canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`}`;
 
     return (
         <Helmet>
