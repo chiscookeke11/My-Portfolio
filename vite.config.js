@@ -1,4 +1,3 @@
-
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -17,7 +16,7 @@ export default defineConfig(async ({ mode }) => {
     env.VITE_SUPABASE_PUBLISHABLE_KEY
   )
 
-  // Fetch published articles
+  // Fetch published articles for the sitemap.
   const { data: articles, error } = await supabase
     .from('knowledge_hub')
     .select('id')
@@ -27,23 +26,19 @@ export default defineConfig(async ({ mode }) => {
     throw new Error(`Failed to fetch articles: ${error.message}`)
   }
 
-  // Collect all website routes
+  // Keep this list aligned with the public routes registered in src/App.jsx.
   const routes = [
     '/',
     '/about',
     '/projects',
-    '/articles',
     '/knowledge-hub',
-    '/services',
     '/contact',
     ...project_data.map((project) => `/projects/${project.id}`),
     ...(articles || []).map((article) => `/knowledge/${article.id}`),
   ]
 
-  // Remove duplicate routes
   const uniqueRoutes = [...new Set(routes)]
 
-  // Escape XML special characters
   const escapeXml = (value) =>
     value
       .replace(/&/g, '&amp;')
@@ -52,7 +47,6 @@ export default defineConfig(async ({ mode }) => {
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&apos;')
 
-  // Generate minimal sitemap XML
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${uniqueRoutes
@@ -64,7 +58,6 @@ ${uniqueRoutes
       .join('\n')}
 </urlset>`
 
-  // Custom Vite plugin
   const sitemapPlugin = {
     name: 'generate-sitemap',
 
