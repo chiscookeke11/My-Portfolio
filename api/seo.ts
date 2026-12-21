@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { project_data } from "../src/data/projects_data";
+import { project_data } from "../src/data/projects_data.ts";
 
 const SITE = "https://www.okekechinedu.xyz";
 const AUTHOR = "Chinedu Emmanuel Okeke";
