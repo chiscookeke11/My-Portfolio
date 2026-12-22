@@ -19,7 +19,7 @@ export default defineConfig(async ({ mode }) => {
   // Fetch published articles for the sitemap.
   const { data: articles, error } = await supabase
     .from('knowledge_hub')
-    .select('id')
+    .select('slug')
     .eq('status', 'Published')
 
   if (error) {
@@ -34,7 +34,7 @@ export default defineConfig(async ({ mode }) => {
     '/knowledge-hub',
     '/contact',
     ...project_data.map((project) => `/projects/${project.id}`),
-    ...(articles || []).map((article) => `/knowledge/${article.id}`),
+    ...(articles || []).map((article) => `/knowledge/${article.slug}`),
   ]
 
   const uniqueRoutes = [...new Set(routes)]
