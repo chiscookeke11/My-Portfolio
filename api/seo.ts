@@ -114,7 +114,10 @@ export default async function handler(req: any, res: any) {
         return res.status(404).send("Page not found");
     }
 
-    if (type === "knowledge" && !slug) {
+    if (
+        type === "knowledge" &&
+        (typeof slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+    ) {
         return res.status(404).send("Page not found");
     }
 
@@ -249,6 +252,8 @@ export default async function handler(req: any, res: any) {
                 headline: article.title,
                 description,
                 image: [image],
+                url,
+                inLanguage: "en",
                 author: { "@type": "Person", name: article.author || AUTHOR, url: SITE },
                 publisher: { "@type": "Person", name: AUTHOR, url: SITE },
                 mainEntityOfPage: { "@type": "WebPage", "@id": url },

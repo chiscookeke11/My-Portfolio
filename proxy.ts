@@ -38,7 +38,7 @@ export default async function proxy(request: Request) {
 
     // Only process individual knowledge articles.
     const match = url.pathname.match(
-        /^\/knowledge\/([a-f0-9-]+)\/?$/i
+        /^\/knowledge\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/i
     );
 
     // Ignore other pages and normal visitors.
@@ -50,7 +50,7 @@ export default async function proxy(request: Request) {
         return next();
     }
 
-    const articleId = match[1];
+    const articleSlug = match[1];
 
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_ANON_KEY;
@@ -68,10 +68,10 @@ export default async function proxy(request: Request) {
 
         endpoint.searchParams.set(
             "select",
-            "id,title,tagline,image_url,category,author,created_at,modified_at"
+            "id,slug,title,tagline,image_url,category,author,created_at,modified_at"
         );
 
-        endpoint.searchParams.set("id", `eq.${articleId}`);
+        endpoint.searchParams.set("slug", `eq.${articleSlug}`);
         endpoint.searchParams.set("status", "eq.Published");
         endpoint.searchParams.set("limit", "1");
 
@@ -103,7 +103,7 @@ export default async function proxy(request: Request) {
             `Read ${article.title} by Chinedu Emmanuel Okeke. Explore insights on ${getCategory(article.category)}.`;
 
         const canonicalUrl =
-            `https://www.okekechinedu.xyz/knowledge/${article.id}`;
+            `https://www.okekechinedu.xyz/knowledge/${article.slug}`;
 
         const imageUrl = article.image_url ||
             "https://www.okekechinedu.xyz/default-og-image.jpg";
