@@ -35,7 +35,7 @@ export default function KnowledgeCard({ data }: KnowledgeCardProps) {
     return (
         <Link
             className="w-full h-full "
-            to={`/knowledge/${data.id}`}
+            to={`/knowledge/${data.slug}`}
         >
             <div className="w-full  h-full flex flex-col items-start gap-1 cursor-pointer hover:scale-102
          transition-all duration-200 ease-in-out  " >

@@ -92,10 +92,29 @@ const renderPage = (options: {
 };
 
 export default async function handler(req: any, res: any) {
-    const type = Array.isArray(req.query.type) ? req.query.type[0] : req.query.type;
-    const id = Array.isArray(req.query.id) ? req.query.id[0] : req.query.id;
+    const type = Array.isArray(req.query.type)
+        ? req.query.type[0]
+        : req.query.type;
 
-    if (!id || (type !== "knowledge" && type !== "project")) {
+    const id = Array.isArray(req.query.id)
+        ? req.query.id[0]
+        : req.query.id;
+
+    const slug = Array.isArray(req.query.slug)
+        ? req.query.slug[0]
+        : req.query.slug;
+
+    if (
+        type !== "knowledge" && type !== "project"
+    ) {
+        return res.status(404).send("Page not found");
+    }
+
+    if (type === "project" && !id) {
+        return res.status(404).send("Page not found");
+    }
+
+    if (type === "knowledge" && !slug) {
         return res.status(404).send("Page not found");
     }
 
@@ -170,8 +189,8 @@ export default async function handler(req: any, res: any) {
     const supabase = createClient(supabaseUrl, supabaseKey);
     const { data: article, error } = await supabase
         .from("knowledge_hub")
-        .select("id,title,tagline,image_url,category,author,content,created_at,modified_at,status")
-        .eq("id", String(id))
+        .select("id,slug,title,tagline,image_url,category,author,content,created_at,modified_at,status")
+        .eq("slug", String(slug))
         .eq("status", "Published")
         .maybeSingle();
 
@@ -188,7 +207,7 @@ export default async function handler(req: any, res: any) {
     const title = `${article.title} | ${AUTHOR}`;
     const description = article.tagline ||
         `Read ${article.title} by ${AUTHOR}.`;
-    const url = `${SITE}/knowledge/${article.id}`;
+    const url = `${SITE}/knowledge/${article.slug}`;
     const image = article.image_url || DEFAULT_IMAGE;
     const categoryNames: Record<string, string> = {
         DATA_PRIVACY: "Data Privacy",
