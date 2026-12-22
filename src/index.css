@@ -134,20 +134,42 @@ body {
   margin: 1.5rem 0;
   border: 1px solid #374151;
   border-radius: 0.75rem;
+
+  /* Responsive behaviour */
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  box-sizing: border-box;
+
+  /* Preserve code formatting */
   white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+
   font-size: 0.9rem;
-  line-height: 1.8;
+  line-height: 1.7;
+
+  /* Better scrolling */
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
 }
 
 /* Code inside code blocks */
 .article-content pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+
   color: #93c5fd;
   font-family: "Fira Code", "Consolas", monospace;
   font-size: inherit;
-  overflow-wrap: normal;
+  line-height: inherit;
+
   background: transparent;
   padding: 0;
+  overflow-wrap: normal;
+  white-space: inherit;
 }
 
 /* Inline code */
@@ -159,4 +181,35 @@ body {
   font-family: "Fira Code", "Consolas", monospace;
   font-size: 0.88em;
   overflow-wrap: anywhere;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .article-content pre {
+    padding: 1rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    border-radius: 0.6rem;
+    margin: 1.25rem 0;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .article-content pre {
+    padding: 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+  }
+}
+
+.article-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.article-content pre {
+  min-width: 0;
 }
