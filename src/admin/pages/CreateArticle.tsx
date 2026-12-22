@@ -38,7 +38,8 @@ export default function CreateArticle() {
         instagram_link: "",
         linkedin_link: "",
         X_link: "",
-        modified_at: new Date()
+        modified_at: new Date(),
+        slug: ""
     })
 
 
@@ -214,6 +215,10 @@ export default function CreateArticle() {
                 X_link: formValues.X_link,
                 github_link: formValues.github_link,
                 modified_at: formValues.modified_at,
+                slug: formValues.title
+                    .toLowerCase()
+                    .replace(/\s+/g, '-')
+                    .replace(/[^\w-]/g, '')
             })
 
         if (error) {
@@ -243,7 +248,8 @@ export default function CreateArticle() {
             linkedin_link: "",
             X_link: "",
             github_link: "",
-            modified_at: new Date()
+            modified_at: new Date(),
+            slug: ""
         })
 
     }
@@ -285,6 +291,10 @@ export default function CreateArticle() {
                 X_link: formValues.X_link,
                 github_link: formValues.github_link,
                 modified_at: formValues.modified_at,
+                slug: formValues.title
+                    .toLowerCase()
+                    .replace(/\s+/g, '-')
+                    .replace(/[^\w-]/g, '')
             })
 
         if (error) {
