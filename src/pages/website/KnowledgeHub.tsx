@@ -13,7 +13,7 @@ export default function KnowledgeHub() {
     const getKnowledgeContent = async () => {
         const { data, error } = await supabase
             .from("knowledge_hub")
-            .select("image_url, title, id, category, tagline")
+            .select("image_url, title, id, category, tagline, slug")
             .eq("status", "Published");
 
         if (error) {
@@ -91,7 +91,7 @@ export default function KnowledgeHub() {
                         ))
                     ) : filteredContent.length > 0 ? (
                         filteredContent.map((article) => (
-                            <KnowledgeCard data={article} key={article.id} />
+                            <KnowledgeCard data={article} key={article.slug} />
                         ))
                     ) : (
                         <p className="col-span-full text-center text-gray-500">

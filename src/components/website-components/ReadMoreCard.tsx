@@ -11,7 +11,7 @@ export default function ReadMoreCard({ data }: ReadMoreCardProps) {
     return (
         <Link
             className="w-full h-full "
-            to={`/knowledge/${data.id}`}
+            to={`/knowledge/${data.slug}`}
         >
             <div className="w-full h-fit md:h-full  flex flex-col items-center gap-2  " >
 

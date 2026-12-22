@@ -17,12 +17,12 @@ export default function ArticlePage() {
     const [moreContents, setMoreContents] = useState<Knowledge_content_Preview[] | null>(null)
     const [isLoading, setIsLoading] = useState(true)
 
-    const { id } = useParams()
+    const { slug } = useParams()
 
 
     const fetchArticle = async () => {
 
-        if (!id) {
+        if (!slug) {
             setIsLoading(false)
             return
         }
@@ -34,7 +34,7 @@ export default function ArticlePage() {
             const { data, error } = await supabase
                 .from("knowledge_hub")
                 .select("*")
-                .eq("id", id)
+                .eq("slug", slug)
                 .eq("status", "Published")
                 .maybeSingle()
 
@@ -56,7 +56,7 @@ export default function ArticlePage() {
 
     useEffect(() => {
         fetchArticle()
-    }, [id])
+    }, [slug])
 
 
 
@@ -82,16 +82,16 @@ export default function ArticlePage() {
     // fetch more content
     useEffect(() => {
 
-        if (!id) return
+        if (!slug) return
 
         setMoreContents(null)
 
         const fetchMore = async () => {
             const { data: contents, error: contents_error } = await supabase
                 .from("knowledge_hub")
-                .select("title, tagline, image_url, category, id")
+                .select("title, tagline, image_url, category, id, slug")
                 .eq("status", "Published")
-                .neq("id", id)
+                .neq("slug", slug)
 
             if (contents_error) {
                 console.error("Error fetching contents:", contents_error)
@@ -104,7 +104,7 @@ export default function ArticlePage() {
 
         fetchMore()
 
-    }, [id])
+    }, [slug])
 
 
     // Show skeleton while article is loading
@@ -140,7 +140,7 @@ export default function ArticlePage() {
         article.tagline ||
         `Read ${article.title} by Chinedu Emmanuel Okeke. Explore insights, practical knowledge, and perspectives on ${filterCategory(article.category)}.`;
 
-    const pageUrl = `https://www.okekechinedu.xyz/knowledge/${article.id}`;
+    const pageUrl = `https://www.okekechinedu.xyz/knowledge/${article.slug}`;
 
     const previewImage = article.image_url;
 
@@ -386,7 +386,7 @@ export default function ArticlePage() {
 
                             moreContents.slice(0, 4).map((data) => (
                                 <ReadMoreCard
-                                    key={data.id}
+                                    key={data.slug}
                                     data={data}
                                 />
                             ))

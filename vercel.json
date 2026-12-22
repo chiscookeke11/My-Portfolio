@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/knowledge/:id",
+      "source": "/knowledge/:slug",
       "has": [
         {
           "type": "header",
@@ -10,7 +10,7 @@
           "value": ".*(facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Googlebot|bingbot).*"
         }
       ],
-      "destination": "/api/seo?type=knowledge&id=:id"
+      "destination": "/api/seo?type=knowledge&slug=:slug"
     },
     {
       "source": "/projects/:id",
