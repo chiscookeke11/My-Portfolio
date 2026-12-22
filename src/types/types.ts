@@ -35,12 +35,14 @@ export interface Knowledge_content_Preview {
     image_url: string
     category: string
     tagline: string
+    slug: string
 }
 
 
 
 export interface Knowledge_content {
     id?: string
+    slug: string
     title: string
     tagline: string
     image_url?: string
