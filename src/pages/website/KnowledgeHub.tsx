@@ -14,7 +14,10 @@ export default function KnowledgeHub() {
         const { data, error } = await supabase
             .from("knowledge_hub")
             .select("image_url, title, id, category, tagline, slug")
-            .eq("status", "Published");
+            .eq("status", "Published")
+            .order("created_at", {
+                ascending: false
+            });
 
         if (error) {
             console.error("Failed to fetch data:", error);
