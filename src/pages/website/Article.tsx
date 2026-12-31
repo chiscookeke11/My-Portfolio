@@ -340,7 +340,7 @@ export default function ArticlePage() {
                             {article?.slide_link && (
                                 <Link
                                     target="_blank"
-                                    to={article?.youtube_link}
+                                    to={article?.slide_link}
                                     className="w-fit ml-auto px-3 py-2 bg-white text-black
                             text-sm font-semibold tracking-wide rounded-sm cursor-pointer "
                                 >
